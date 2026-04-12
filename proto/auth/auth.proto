@@ -1,0 +1,151 @@
+syntax = "proto3";
+
+package auth;
+
+option go_package = "proto/auth;authpb";
+
+
+// ================================
+// Auth Service (Internal gRPC APIs)
+// ================================
+
+service AuthService {
+
+  // Validate access token
+  rpc ValidateToken(ValidateTokenRequest)
+      returns (ValidateTokenResponse);
+
+  // Extract user ID from token
+  rpc ExtractUserID(ExtractUserIDRequest)
+      returns (ExtractUserIDResponse);
+
+  // Refresh expired access token
+  rpc RefreshToken(RefreshTokenRequest)
+      returns (RefreshTokenResponse);
+
+  // Logout from single device
+  rpc Logout(LogoutRequest)
+      returns (LogoutResponse);
+
+  // Logout from all devices
+  rpc RevokeAllSessions(RevokeAllSessionsRequest)
+      returns (RevokeAllSessionsResponse);
+
+  // Verify OTP for login / MFA
+  rpc VerifyOTP(VerifyOTPRequest)
+      returns (VerifyOTPResponse);
+}
+
+
+
+// ================================
+// Validate Token
+// ================================
+
+message ValidateTokenRequest {
+
+  string token = 1;
+
+}
+
+message ValidateTokenResponse {
+
+  bool valid = 1;
+
+  string user_id = 2;
+
+}
+
+
+
+// ================================
+// Extract UserID
+// ================================
+
+message ExtractUserIDRequest {
+
+  string token = 1;
+
+}
+
+message ExtractUserIDResponse {
+
+  string user_id = 1;
+
+}
+
+
+
+// ================================
+// Refresh Token
+// ================================
+
+message RefreshTokenRequest {
+
+  string refresh_token = 1;
+
+}
+
+message RefreshTokenResponse {
+
+  string access_token = 1;
+
+  string refresh_token = 2;
+
+}
+
+
+
+// ================================
+// Logout Single Session
+// ================================
+
+message LogoutRequest {
+
+  string refresh_token = 1;
+
+}
+
+message LogoutResponse {
+
+  bool success = 1;
+
+}
+
+
+
+// ================================
+// Logout All Sessions
+// ================================
+
+message RevokeAllSessionsRequest {
+
+  string user_id = 1;
+
+}
+
+message RevokeAllSessionsResponse {
+
+  bool success = 1;
+
+}
+
+
+
+// ================================
+// Verify OTP
+// ================================
+
+message VerifyOTPRequest {
+
+  string user_id = 1;
+
+  string code = 2;
+
+}
+
+message VerifyOTPResponse {
+
+  bool verified = 1;
+
+}
